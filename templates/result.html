@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hasil Proses Gambar</title>
+  </head>
+  <body>
+    <h1>Hasil Proses Gambar</h1>
+
+    <p>
+      Rata-rata RGB: R={{ '%.2f' | format(average_rgb[2]) }}, G={{ '%.2f' |
+      format(average_rgb[1]) }}, B={{ '%.2f' | format(average_rgb[0]) }}
+    </p>
+    <p>Jumlah Noda: {{ num_noda }}</p>
+    <p>Prediksi Ketebalan: {{ ketebalan_prediction }}</p>
+    <p>Prediksi Kebersihan: {{ kebersihan_prediction }}</p>
+    <p>Grade: {{ grade }}</p>
+
+    <h2>Gambar yang Diproses</h2>
+    <div class="gb" style="display: flex; flex-wrap: wrap">
+      <div>
+        <h4 style="text-align: center">Gambar Asli</h4>
+        <img
+          src="{{ url_for('static', filename=original_img) }}"
+          alt="Gambar Tanpa Background"
+        />
+      </div>
+      <div>
+        <h4 style="text-align: center">Gambar Tanpa Background</h4>
+        <img
+          src="{{ url_for('static', filename=img_no_bg) }}"
+          alt="Gambar Tanpa Background"
+        />
+      </div>
+
+      <div>
+        <h4 style="text-align: center">Gambar Setelah Denoising</h4>
+        <img
+          src="{{ url_for('static', filename=denoised_img) }}"
+          alt="Gambar Setelah Denoising"
+        />
+      </div>
+
+      <div>
+        <h4 style="text-align: center">Gambar Setelah Grayscale</h4>
+        <img
+          src="{{ url_for('static', filename=gray_img) }}"
+          alt="Citra Grayscale"
+        />
+      </div>
+
+      <div>
+        <h4 style="text-align: center">Gambar Setelah Sharpening</h4>
+        <img
+          src="{{ url_for('static', filename=sharpened_img) }}"
+          alt="Citra Sharpening"
+        />
+      </div>
+
+      <div>
+        <h4 style="text-align: center">Gambar Setelah Erosi</h4>
+        <img
+          src="{{ url_for('static', filename=eroded_img) }}"
+          alt="Citra Erosi"
+        />
+      </div>
+
+      <div>
+        <h4 style="text-align: center">Gambar Setelah Sharpening + Erosi</h4>
+        <img
+          src="{{ url_for('static', filename=sharpened_eroded_img) }}"
+          alt="Citra Sharpening + Erosi"
+        />
+      </div>
+
+      <div>
+        <h4 style="text-align: center">Gambar Deteksi Canny</h4>
+        <img
+          src="{{ url_for('static', filename=canny_edges) }}"
+          alt="Citra Deteksi Canny"
+        />
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengolahan Gambar</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      .result {
+        margin-top: 20px;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        margin: 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Pengolahan Gambar Telur</h1>
+    <form id="upload-form">
+      <input type="file" name="image" accept="image/*" required />
+      <button type="submit">Unggah Gambar</button>
+    </form>
+
+    <div class="result">
+      <h2>Hasil</h2>
+      <p>Rata-rata RGB: <span id="average_rgb"></span></p>
+      <p>Jumlah Noda: <span id="jumlah_noda"></span></p>
+      <p>Klasifikasi Ketebalan: <span id="ketebalan_prediction"></span></p>
+      <p>Klasifikasi Kebersihan: <span id="kebersihan_prediction"></span></p>
+      <div>
+        <h3>Gambar yang Diproses</h3>
+        
+        <h4>Denoised Image</h4>
+        <img id="denoised_img" alt="Denoised Image" />
+
+        <h4>Sharpened Image</h4>
+        <img id="sharpened_img" alt="Sharpened Image" />
+
+        <h4>Eroded Image</h4>
+        <img id="eroded_img" alt="Eroded Image" />
+
+        <h4>Canny Edges</h4>
+        <img id="canny_edges" alt="Canny Edges" />
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("upload-form").onsubmit = async function (event) {
+        event.preventDefault(); // Mencegah pengiriman form secara default
+        const formData = new FormData(this);
+
+        const response = await fetch("/process", {
+          method: "POST",
+          body: formData,
+        });
+
+        const result = await response.json();
+
+        // Tampilkan hasil
+        document.getElementById("average_rgb").innerText =
+          result.average_rgb.join(", ");
+        document.getElementById("jumlah_noda").innerText = result.jumlah_noda;
+        document.getElementById("ketebalan_prediction").innerText =
+          result.ketebalan_prediction;
+        document.getElementById("kebersihan_prediction").innerText =
+          result.kebersihan_prediction;
+
+        // Tampilkan gambar yang diproses
+        document.getElementById("denoised_img").src =
+          "data:image/png;base64," + result.denoised_img;
+        document.getElementById("sharpened_img").src =
+          "data:image/png;base64," + result.sharpened_img;
+        document.getElementById("eroded_img").src =
+          "data:image/png;base64," + result.eroded_img;
+        document.getElementById("canny_edges").src =
+          "data:image/png;base64," + result.canny_edges;
+      };
+    </script>
+  </body>
+</html>

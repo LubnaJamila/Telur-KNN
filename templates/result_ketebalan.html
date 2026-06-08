@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Cek Ketebalan</title>
+</head>
+<body>
+    <h1>Hasil Cek Ketebalan</h1>
+    <p>Rata-rata RGB: {{ average_rgb }}</p>
+    <p>Prediksi Ketebalan: {{ ketebalan_prediction }}</p>
+    <div class="gb" style="display: flex; flex-wrap: wrap">
+        <div>
+          <h4 style="text-align: center">Gambar Asli</h4>
+          <img
+            src="{{ url_for('static', filename=original_img) }}"
+            alt="Gambar Tanpa Background"
+          />
+        </div>
+        <div>
+          <h4 style="text-align: center">Gambar Tanpa Background</h4>
+          <img
+            src="{{ url_for('static', filename=img_no_bg) }}"
+            alt="Gambar Tanpa Background"
+          />
+        </div>
+  
+        <div>
+          <h4 style="text-align: center">Gambar Setelah Denoising</h4>
+          <img
+            src="{{ url_for('static', filename=denoised_img) }}"
+            alt="Gambar Setelah Denoising"
+          />
+        </div>
+      </div>
+    <br>
+    <a href="/">Kembali</a>
+</body>
+</html>
